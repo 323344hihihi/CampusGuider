@@ -1,0 +1,67 @@
+<mxfile host="Electron">
+  <diagram name="第 1 页" id="891S_mCfs0RXMZvr3IWU">
+    <mxGraphModel dx="1794" dy="1020" grid="1" gridSize="11" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="10" pageWidth="1200" pageHeight="1600" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="w6APAcFsR0suLyV1ManD-3" edge="1" parent="1" source="w6APAcFsR0suLyV1ManD-1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=light-dark(#4B5563, #9da6b2);strokeWidth=1.5;fontSize=11;fontColor=light-dark(#4B5563, #9da6b2);defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="w6APAcFsR0suLyV1ManD-2" value="根据系统时间">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w6APAcFsR0suLyV1ManD-1" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;strokeColor=light-dark(#7357D9, #a088f7);strokeWidth=1.5;fontSize=13;fontColor=light-dark(#1B1F24, #cfd3d7);fillColor=light-dark(#FFFFFF, #121212);" value="校园建筑数据" vertex="1">
+          <mxGeometry height="80" width="60" x="1089" y="231" as="geometry" />
+        </mxCell>
+        <mxCell id="KZpbxW0M04TD4DxKEjT2-3" edge="1" parent="1" source="w6APAcFsR0suLyV1ManD-2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=light-dark(#4B5563, #9da6b2);strokeWidth=1.5;fontSize=11;fontColor=light-dark(#4B5563, #9da6b2);defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="KZpbxW0M04TD4DxKEjT2-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="KZpbxW0M04TD4DxKEjT2-9" edge="1" parent="1" source="w6APAcFsR0suLyV1ManD-2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=light-dark(#4B5563, #9da6b2);strokeWidth=1.5;fontSize=11;fontColor=light-dark(#4B5563, #9da6b2);defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="KZpbxW0M04TD4DxKEjT2-8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w6APAcFsR0suLyV1ManD-2" parent="1" style="shape=cylinder3;size=15;boundedLbl=1;backgroundOutline=1;whiteSpace=wrap;html=1;strokeColor=light-dark(#7357D9, #a088f7);strokeWidth=1.5;fontSize=13;fontColor=light-dark(#1B1F24, #cfd3d7);fillColor=light-dark(#FFFFFF, #121212);" value="校园实时信息" vertex="1">
+          <mxGeometry height="80" width="60" x="1287" y="341" as="geometry" />
+        </mxCell>
+        <mxCell id="w6APAcFsR0suLyV1ManD-4" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;strokeColor=light-dark(#7357D9, #a088f7);strokeWidth=1.5;fontSize=13;fontColor=light-dark(#1B1F24, #cfd3d7);fillColor=light-dark(#FFFFFF, #121212);" value="校园人员信息" vertex="1">
+          <mxGeometry height="80" width="60" x="1089" y="451" as="geometry" />
+        </mxCell>
+        <mxCell id="w6APAcFsR0suLyV1ManD-5" edge="1" parent="1" source="w6APAcFsR0suLyV1ManD-4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=light-dark(#4B5563, #9da6b2);strokeWidth=1.5;fontSize=11;fontColor=light-dark(#4B5563, #9da6b2);defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="w6APAcFsR0suLyV1ManD-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w6APAcFsR0suLyV1ManD-6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=light-dark(#3D6FD9, #6893ee);strokeWidth=1.5;fontSize=13;fontColor=light-dark(#1B1F24, #cfd3d7);fillColor=light-dark(#FFFFFF, #121212);" value="建模函数" vertex="1">
+          <mxGeometry height="60" width="120" x="1639" y="351" as="geometry" />
+        </mxCell>
+        <mxCell id="w6APAcFsR0suLyV1ManD-8" parent="1" style="ellipse;shape=cloud;whiteSpace=wrap;html=1;perimeter=cloudPerimeter;strokeColor=light-dark(#3D6FD9, #6893ee);strokeWidth=1.5;fontSize=13;fontColor=light-dark(#1B1F24, #cfd3d7);fillColor=light-dark(#FFFFFF, #121212);" value="画布" vertex="1">
+          <mxGeometry height="80" width="120" x="1881" y="341" as="geometry" />
+        </mxCell>
+        <mxCell id="w6APAcFsR0suLyV1ManD-9" edge="1" parent="1" source="w6APAcFsR0suLyV1ManD-6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.16;entryY=0.55;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=light-dark(#4B5563, #9da6b2);strokeWidth=1.5;fontSize=11;fontColor=light-dark(#4B5563, #9da6b2);defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="w6APAcFsR0suLyV1ManD-8" value="渲染至画布">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w6APAcFsR0suLyV1ManD-10" parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;strokeColor=light-dark(#3D6FD9, #6893ee);strokeWidth=1.5;fontSize=13;fontColor=light-dark(#1B1F24, #cfd3d7);fillColor=light-dark(#FFFFFF, #121212);" value="Player操作系统" vertex="1">
+          <mxGeometry height="80" width="80" x="1892" y="11" as="geometry" />
+        </mxCell>
+        <mxCell id="w6APAcFsR0suLyV1ManD-11" edge="1" parent="1" source="w6APAcFsR0suLyV1ManD-10" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.414;entryY=0.25;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=light-dark(#4B5563, #9da6b2);strokeWidth=1.5;fontSize=11;fontColor=light-dark(#4B5563, #9da6b2);defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="w6APAcFsR0suLyV1ManD-8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="KZpbxW0M04TD4DxKEjT2-4" edge="1" parent="1" source="KZpbxW0M04TD4DxKEjT2-1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=light-dark(#4B5563, #9da6b2);strokeWidth=1.5;fontSize=11;fontColor=light-dark(#4B5563, #9da6b2);defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="w6APAcFsR0suLyV1ManD-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="KZpbxW0M04TD4DxKEjT2-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=light-dark(#3D6FD9, #6893ee);strokeWidth=1.5;fontSize=13;fontColor=light-dark(#1B1F24, #cfd3d7);fillColor=light-dark(#FFFFFF, #121212);" value="建筑函数" vertex="1">
+          <mxGeometry height="60" width="120" x="1463" y="351" as="geometry" />
+        </mxCell>
+        <mxCell id="KZpbxW0M04TD4DxKEjT2-6" parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;strokeColor=light-dark(#3D6FD9, #6893ee);strokeWidth=1.5;fontSize=13;fontColor=light-dark(#1B1F24, #cfd3d7);fillColor=light-dark(#FFFFFF, #121212);" value="每个建筑都有名字和物理距离编号。当用户在搜索起点和终点，输入各自的名字，渲染函数自动在画布中生成路线（点亮对应道路）" vertex="1">
+          <mxGeometry height="198" width="198" x="858" y="198" as="geometry" />
+        </mxCell>
+        <mxCell id="KZpbxW0M04TD4DxKEjT2-12" edge="1" parent="1" source="KZpbxW0M04TD4DxKEjT2-7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeColor=light-dark(#4B5563, #9da6b2);strokeWidth=1.5;fontSize=11;fontColor=light-dark(#4B5563, #9da6b2);defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="KZpbxW0M04TD4DxKEjT2-8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="KZpbxW0M04TD4DxKEjT2-7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=light-dark(#3D6FD9, #6893ee);strokeWidth=1.5;fontSize=13;fontColor=light-dark(#1B1F24, #cfd3d7);fillColor=light-dark(#FFFFFF, #121212);" value="用户输入起点和终点" vertex="1">
+          <mxGeometry height="60" width="120" x="1463" y="715" as="geometry" />
+        </mxCell>
+        <mxCell id="KZpbxW0M04TD4DxKEjT2-10" edge="1" parent="1" source="KZpbxW0M04TD4DxKEjT2-8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=light-dark(#4B5563, #9da6b2);strokeWidth=1.5;fontSize=11;fontColor=light-dark(#4B5563, #9da6b2);defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="w6APAcFsR0suLyV1ManD-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="KZpbxW0M04TD4DxKEjT2-8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=light-dark(#3D6FD9, #6893ee);strokeWidth=1.5;fontSize=13;fontColor=light-dark(#1B1F24, #cfd3d7);fillColor=light-dark(#FFFFFF, #121212);" value="道路函数" vertex="1">
+          <mxGeometry height="60" width="120" x="1463" y="461" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

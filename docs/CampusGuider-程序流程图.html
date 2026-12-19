@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusGuider · 程序流程图与阶段成果</title>
+<style>
+  :root {
+    --ink: #0f172a;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --blue: #3b6fd9;
+    --purple: #6d4fd6;
+    --orange: #e8590c;
+    --green: #15803d;
+    --amber: #b45309;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: #334155;
+    font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+    line-height: 1.65;
+  }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 28px 22px 60px; }
+  header.hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 55%, #1f4d3a 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 30px 34px;
+    margin-bottom: 22px;
+    box-shadow: 0 14px 34px rgba(15, 23, 42, .18);
+  }
+  .hero h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: .5px; }
+  .hero p { margin: 0; color: #cbd5e1; font-size: 14px; }
+  .hero .chips { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    font-size: 12px; padding: 4px 11px; border-radius: 999px;
+    background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); color: #e2e8f0;
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 22px 24px; margin-bottom: 20px; box-shadow: 0 6px 18px rgba(15, 23, 42, .05);
+  }
+  .card h2 {
+    margin: 0 0 4px; font-size: 19px; color: var(--ink);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .card h2 .num {
+    display: inline-flex; width: 26px; height: 26px; border-radius: 8px;
+    background: #eef4ff; color: var(--blue); font-size: 13px; font-weight: 700;
+    align-items: center; justify-content: center;
+  }
+  .card .desc { margin: 0 0 16px; color: var(--muted); font-size: 13.5px; }
+  .flow-svg { width: 100%; height: auto; display: block; border-radius: 12px; background: #0d1117; border: 1px solid #1f2937; }
+  .note-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+  .note {
+    background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 13px;
+  }
+  .note b { color: var(--ink); display: block; margin-bottom: 3px; }
+  .note code, code {
+    font-family: "Cascadia Code", Consolas, monospace; font-size: 12px;
+    background: #eef2f7; color: #1e3a5f; padding: 1px 5px; border-radius: 5px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #f8fafc; color: #334155; font-weight: 700; white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+  .tag {
+    display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+  }
+  .tag.blue { background: #e8f0ff; color: #2f5bc4; }
+  .tag.purple { background: #efeaff; color: #5b3fc4; }
+  .tag.orange { background: #fff0e6; color: #c2410c; }
+  .tag.green { background: #e7f7ee; color: #15803d; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 6px 0 16px; }
+  .stat {
+    background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
+  }
+  .stat b { display: block; font-size: 22px; color: var(--ink); line-height: 1.2; }
+  .stat span { font-size: 12px; color: var(--muted); }
+  pre {
+    margin: 0; background: #0f172a; color: #dbe4f0; border-radius: 12px; padding: 14px 16px;
+    font-family: "Cascadia Code", Consolas, monospace; font-size: 12.5px; overflow-x: auto; line-height: 1.6;
+  }
+  .callout {
+    border-left: 4px solid var(--orange); background: #fff7f1; padding: 10px 14px; border-radius: 0 10px 10px 0;
+    font-size: 13px; color: #7c2d12; margin-top: 14px;
+  }
+  .callout.green { border-color: var(--green); background: #f0fdf4; color: #14532d; }
+  footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 24px; }
+  @media (max-width: 900px) {
+    .note-grid, .two-col, .stat-row { grid-template-columns: 1fr 1fr; }
+  }
+  @media print {
+    body { background: #fff; }
+    .card, .hero { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <h1>CampusGuider 程序流程图与阶段成果</h1>
+    <p>基于第一张设计流程图实现基本框架 · 为第二张讨论的未来方向接口化 / 模块化 · 完成第三张 UPC 唐岛湾校区平面建模并预留立体建模空间</p>
+    <div class="chips">
+      <span class="chip">Java 27 / Swing + Java2D · 零外部依赖</span>
+      <span class="chip">数据驱动：packs/upc-tangguwan/pack.json</span>
+      <span class="chip">65 栋建筑 · 17 条道路 · 4 处区域</span>
+      <span class="chip">自检命令：--check（ALL CHECKS PASSED）</span>
+    </div>
+  </header>
+
+  <!-- 1. 流程图 -->
+  <section class="card">
+    <h2><span class="num">1</span>主程序流程图（与设计稿节点一一对应）</h2>
+    <p class="desc">蓝色为流程 / 服务节点，紫色为数据源，橙色为实时信息链路，云形为画布。每个节点下方标注了实际落地的类与包路径。</p>
+
+    <svg class="flow-svg" viewBox="0 0 1240 700" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 9 5 L 0 9 z" fill="#9da6b2"/>
+        </marker>
+        <marker id="arrowOrange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 9 5 L 0 9 z" fill="#f08c4b"/>
+        </marker>
+        <style>
+          .nodeBox { fill: #111821; stroke: #4f7fe0; stroke-width: 1.6; rx: 8; }
+          .nodeTitle { fill: #e6edf3; font-size: 17px; font-weight: 700; text-anchor: middle; }
+          .nodeCode { fill: #8b98a9; font-size: 10.5px; text-anchor: middle; font-family: Consolas, monospace; }
+          .nodeDesc { fill: #aeb9c7; font-size: 11.5px; text-anchor: middle; }
+          .dbBody { fill: #15121f; stroke: #8b6ce8; stroke-width: 1.6; }
+          .dbCap { fill: #241d38; stroke: #8b6ce8; stroke-width: 1.6; }
+          .dbTitle { fill: #ded4ff; font-size: 16px; font-weight: 700; text-anchor: middle; }
+          .dbCode { fill: #9d8fd0; font-size: 10px; text-anchor: middle; font-family: Consolas, monospace; }
+          .rtBox { fill: #1c1209; stroke: #f08c4b; stroke-width: 1.8; rx: 8; }
+          .rtTitle { fill: #ffd9bd; font-size: 17px; font-weight: 700; text-anchor: middle; }
+          .rtCode { fill: #c8946b; font-size: 10.5px; text-anchor: middle; font-family: Consolas, monospace; }
+          .cloud { fill: #101c2b; stroke: #4f9be8; stroke-width: 1.8; }
+          .cloudTitle { fill: #d8ecff; font-size: 17px; font-weight: 700; text-anchor: middle; }
+          .cloudCode { fill: #7fa8cf; font-size: 10.5px; text-anchor: middle; font-family: Consolas, monospace; }
+          .edge { fill: none; stroke: #8b98a9; stroke-width: 1.6; marker-end: url(#arrow); }
+          .edgeDash { fill: none; stroke: #f08c4b; stroke-width: 1.5; stroke-dasharray: 6 5; marker-end: url(#arrowOrange); }
+          .edgeLabel { fill: #9fb0c3; font-size: 11.5px; }
+          .edgeLabelOrange { fill: #f0b184; font-size: 11.5px; }
+          .lane { stroke: #243042; stroke-width: 1; stroke-dasharray: 3 6; }
+          .laneText { fill: #4f6178; font-size: 11px; letter-spacing: 1px; }
+        </style>
+      </defs>
+
+      <!-- 背景网格 -->
+      <rect x="0" y="0" width="1240" height="700" fill="#0d1117"/>
+      <g opacity="0.5">
+        <path d="M0 70H1240M0 140H1240M0 210H1240M0 280H1240M0 350H1240M0 420H1240M0 490H1240M0 560H1240M0 630H1240" stroke="#1a2230" stroke-width="1"/>
+        <path d="M80 0V700M160 0V700M240 0V700M320 0V700M400 0V700M480 0V700M560 0V700M640 0V700M720 0V700M800 0V700M880 0V700M960 0V700M1040 0V700M1120 0V700M1200 0V700" stroke="#1a2230" stroke-width="1"/>
+      </g>
+
+      <!-- 分层标注 -->
+      <rect x="24" y="34" width="200" height="608" fill="none" stroke="#243042" stroke-dasharray="4 6" rx="12"/>
+      <text x="36" y="56" class="laneText">数据来源层 · core.data / model</text>
+      <rect x="248" y="34" width="376" height="608" fill="none" stroke="#243042" stroke-dasharray="4 6" rx="12"/>
+      <text x="260" y="56" class="laneText">业务函数层 · core.nav / realtime</text>
+      <rect x="648" y="34" width="568" height="608" fill="none" stroke="#243042" stroke-dasharray="4 6" rx="12"/>
+      <text x="660" y="56" class="laneText">建模与呈现层 · core.modeling / render / ui</text>
+
+      <!-- 数据源：校园建筑数据 -->
+      <g>
+        <path class="dbBody" d="M52 104 V168 A68 14 0 0 0 188 168 V104 Z"/>
+        <ellipse class="dbCap" cx="120" cy="104" rx="68" ry="14"/>
+        <text class="dbTitle" x="120" y="140">校园建筑数据</text>
+        <text class="dbCode" x="120" y="160">CampusWorld / pack.json</text>
+        <text class="nodeDesc" x="120" y="196">名字 · 别名 · 轮廓 · 高度/层数</text>
+      </g>
+
+      <!-- 数据源：校园人员信息 -->
+      <g>
+        <path class="dbBody" d="M52 286 V350 A68 14 0 0 0 188 350 V286 Z"/>
+        <ellipse class="dbCap" cx="120" cy="286" rx="68" ry="14"/>
+        <text class="dbTitle" x="120" y="322">校园人员信息</text>
+        <text class="dbCode" x="120" y="342">PeopleProvider</text>
+        <text class="nodeDesc" x="120" y="378">默认：ScheduledPeopleProvider</text>
+      </g>
+
+      <!-- 数据源：待定 -->
+      <g>
+        <path class="dbBody" d="M52 540 V604 A68 14 0 0 0 188 604 V540 Z"/>
+        <ellipse class="dbCap" cx="120" cy="540" rx="68" ry="14"/>
+        <text class="dbTitle" x="120" y="576">待定（预留）</text>
+        <text class="dbCode" x="120" y="596">RealtimeProvider SPI</text>
+        <text class="nodeDesc" x="120" y="630">教务 / 门禁 / 活动等未来数据源</text>
+      </g>
+
+      <!-- 校园实时信息 -->
+      <g>
+        <rect class="rtBox" x="288" y="292" width="172" height="86"/>
+        <text class="rtTitle" x="374" y="326">校园实时信息</text>
+        <text class="rtCode" x="374" y="346">RealtimeService</text>
+        <text class="nodeDesc" x="374" y="365">RealtimeSnapshot（时间快照）</text>
+      </g>
+
+      <!-- 建筑函数 -->
+      <g>
+        <rect class="nodeBox" x="492" y="96" width="162" height="72"/>
+        <text class="nodeTitle" x="573" y="126">建筑函数</text>
+        <text class="nodeCode" x="573" y="145">BuildingFunctions</text>
+        <text class="nodeDesc" x="573" y="160">名称/别名查找 · 建筑信息</text>
+      </g>
+
+      <!-- 道路函数 -->
+      <g>
+        <rect class="nodeBox" x="492" y="264" width="162" height="72"/>
+        <text class="nodeTitle" x="573" y="294">道路函数</text>
+        <text class="nodeCode" x="573" y="313">RoadFunctions + RoadGraph</text>
+        <text class="nodeDesc" x="573" y="328">DijkstraRouter 最短路 · 米制换算</text>
+      </g>
+
+      <!-- 用户输入 -->
+      <g>
+        <rect class="nodeBox" x="472" y="548" width="202" height="72"/>
+        <text class="nodeTitle" x="573" y="578">用户输入起点和终点</text>
+        <text class="nodeCode" x="573" y="597">MainFrame · JComboBox（可输入别名）</text>
+        <text class="nodeDesc" x="573" y="612">NavigationService 统一编排</text>
+      </g>
+
+      <!-- 建模函数 -->
+      <g>
+        <rect class="nodeBox" x="700" y="176" width="176" height="86"/>
+        <text class="nodeTitle" x="788" y="208">建模函数</text>
+        <text class="nodeCode" x="788" y="228">ModelingFunctions</text>
+        <text class="nodeDesc" x="788" y="247">FlatModelBuilder → SceneModel</text>
+      </g>
+
+      <!-- 画布云 -->
+      <g>
+        <path class="cloud" transform="translate(934,172)" d="M25 70 C10 70 0 58 0 44 C0 30 11 18 26 17 C32 4 50 -4 68 2 C82 -8 110 -6 122 8 C142 4 162 16 166 36 C180 38 190 52 188 70 Z"/>
+        <text class="cloudTitle" x="1034" y="208">画布</text>
+        <text class="cloudCode" x="1034" y="226">Canvas + FlatSceneRenderer</text>
+        <text class="nodeDesc" x="1034" y="280">图例 · 指北针 · 缩放平移</text>
+      </g>
+
+      <!-- Player -->
+      <g>
+        <rect class="nodeBox" x="956" y="70" width="132" height="62" style="stroke:#4f9be8"/>
+        <text class="nodeTitle" x="1022" y="98">Player 操作系统</text>
+        <text class="nodeCode" x="1022" y="117">Player + Camera</text>
+      </g>
+      <text class="nodeDesc" x="1032" y="156" text-anchor="start">拖拽 / 滚轮缩放 / 双击复位</text>
+
+      <!-- 连线：建筑数据 -> 实时信息 -->
+      <path class="edgeDash" d="M188 120 H236 V310 H288"/>
+      <text class="edgeLabelOrange" x="192" y="108">根据系统时间</text>
+      <text class="edgeLabelOrange" x="226" y="246" text-anchor="end">TimeBased</text>
+      <text class="edgeLabelOrange" x="226" y="260" text-anchor="end">BuildingProvider</text>
+
+      <!-- 人员 -> 实时 -->
+      <path class="edge" d="M188 320 H288"/>
+      <text class="edgeLabel" x="202" y="310">人员分布</text>
+
+      <!-- 待定 -> 实时 -->
+      <path class="edgeDash" d="M188 574 H240 V356 H288"/>
+      <text class="edgeLabelOrange" x="246" y="528">扩展数据源（Mod 注入）</text>
+
+      <!-- 实时 -> 建筑函数 -->
+      <path class="edgeDash" d="M374 292 V118 H492"/>
+      <text class="edgeLabelOrange" x="384" y="108">实时状态 / 拥挤度</text>
+
+      <!-- 用户输入 -> 建筑函数 / 道路函数 -->
+      <path class="edge" d="M472 590 H468 V132 H492"/>
+      <text class="edgeLabel" x="462" y="448" text-anchor="end">起终点名称</text>
+      <path class="edge" d="M610 548 V336"/>
+      <text class="edgeLabel" x="618" y="452">起终点坐标</text>
+
+      <!-- 建筑函数 -> 建模函数 -->
+      <path class="edge" d="M654 132 H676 V205 H700"/>
+      <text class="edgeLabel" x="662" y="120">起终点建筑</text>
+
+      <!-- 道路函数 -> 建模函数 -->
+      <path class="edge" d="M654 292 H676 V244 H700"/>
+      <text class="edgeLabel" x="662" y="316">路线折线</text>
+
+      <!-- 实时 -> 建模函数（虚线） -->
+      <path class="edgeDash" d="M374 378 V492 H682 V262 H700"/>
+      <text class="edgeLabelOrange" x="560" y="510">实时快照：开放/拥挤状态着色与提示</text>
+
+      <!-- 建模函数 -> 画布 -->
+      <path class="edge" d="M876 224 H944"/>
+      <text class="edgeLabel" x="878" y="206">渲染至画布</text>
+
+      <!-- Player -> 画布 -->
+      <path class="edge" d="M1022 132 V166"/>
+      <text class="edgeLabel" x="1032" y="286" text-anchor="start"></text>
+
+      <!-- 图内说明 -->
+      <text x="30" y="684" fill="#6f8098" font-size="11.5">流程：用户输入 → 建筑函数 / 道路函数 → 建模函数 → 画布；校园实时信息经 RealtimeService 注入起终点状态与场景着色。</text>
+      <text x="1210" y="684" fill="#6f8098" font-size="11.5" text-anchor="end">CampusGuider · 平面建模阶段</text>
+    </svg>
+
+    <div class="note-grid">
+      <div class="note"><b>与设计稿一致的 6 个节点</b>校园建筑数据、校园人员信息、校园实时信息（含预留“待定”）、建筑函数、道路函数、建模函数、画布、Player 操作系统全部有对应实现。</div>
+      <div class="note"><b>实时信息如何参与导航</b>建筑数据按系统时间推算开放/拥挤状态（<code>TimeBasedBuildingProvider</code>），人员信息给出分布（<code>ScheduledPeopleProvider</code>），快照同时用于侧栏提示与建筑着色。</div>
+      <div class="note"><b>“待定”如何接入</b>实现 <code>RealtimeProvider</code> / <code>PeopleProvider</code> 并通过 <code>CampusMod.apply(ModContext)</code> 注册，<code>ModRegistry</code> 会自动并入聚合，无需改动主流程。</div>
+    </div>
+  </section>
+
+  <!-- 2. 模块化分层 -->
+  <section class="card">
+    <h2><span class="num">2</span>按能力划分的模块结构（不按个人分目录）</h2>
+    <p class="desc">每个包只负责一个能力域，上层只通过接口依赖下层，便于后续多人协作与替换实现。</p>
+    <table>
+      <thead><tr><th>能力域 / 包</th><th>职责</th><th>核心类与接口</th><th>扩展方式</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="tag purple">模型</span> <code>core.model</code></td>
+          <td>与渲染无关的校园静态世界：点、面、包围盒、建筑、道路、区域、校门、地标</td>
+          <td><code>Vec2</code>, <code>Vec3</code>, <code>Shapes</code>, <code>Building</code>, <code>Road</code>, <code>Area</code>, <code>Gate</code>, <code>Poi</code>, <code>CampusWorld</code></td>
+          <td>建筑已携带 <code>heightMeters / floors</code>，几何统一为多边形，供 3D 挤出复用</td>
+        </tr>
+        <tr>
+          <td><span class="tag purple">数据</span> <code>core.data</code></td>
+          <td>读取数据包，把 JSON 校园地图解析为 <code>CampusWorld</code>；扫描 <code>packs/</code> 发现不同学校</td>
+          <td><code>CampusPack</code>, <code>JsonCampusPack</code>, <code>PackLoader</code>, <code>MiniJson</code>, <code>CampusPackRegistry</code></td>
+          <td>新增学校 = 新建 <code>packs/&lt;id&gt;/pack.json</code>，启动参数 <code>--pack &lt;id&gt;</code> 切换；无需改 Java</td>
+        </tr>
+        <tr>
+          <td><span class="tag blue">路网</span> <code>core.graph</code></td>
+          <td>由道路折线自动构图（顶点吸附合并），提供寻路算法 SPI 与路径结果</td>
+          <td><code>RoadGraph</code>, <code>PathRouter</code>, <code>DijkstraRouter</code>, <code>RoutePath</code></td>
+          <td>可替换为 A*、考虑实时人流权重的路由器</td>
+        </tr>
+        <tr>
+          <td><span class="tag orange">实时</span> <code>core.realtime</code></td>
+          <td>聚合建筑时间状态、人员分布与未来数据源，生成不可变快照</td>
+          <td><code>RealtimeProvider</code>, <code>PeopleProvider</code>, <code>RealtimeService</code>, <code>RealtimeSnapshot</code>, <code>BuildingStatus</code></td>
+          <td>实现 Provider 接口并在 Mod 中注册，即可接入真实接口 / 模拟数据</td>
+        </tr>
+        <tr>
+          <td><span class="tag blue">导航</span> <code>core.nav</code></td>
+          <td>把“用户输入 → 建筑函数 → 道路函数 → 实时信息”编排成一次导航结果</td>
+          <td><code>NavigationService</code>, <code>BuildingFunctions</code>, <code>RoadFunctions</code>, <code>NavigationResult</code></td>
+          <td>建筑匹配支持名称、别名、包含模糊匹配；可扩展排序策略</td>
+        </tr>
+        <tr>
+          <td><span class="tag green">建模</span> <code>core.modeling</code></td>
+          <td>把世界 + 路线 + 实时快照转换为与渲染无关的 <code>SceneModel</code></td>
+          <td><code>ModelBuilder</code>, <code>FlatModelBuilder</code>, <code>ModelingFunctions</code>, <code>SceneModel</code>, <code>Polygon/Line/LabelPrimitive</code>, <code>SceneHook</code></td>
+          <td>新增 <code>ModelBuilder</code> 实现即可切换立体建模 / 网格建模；<code>SceneHook</code> 可追加自定义图元</td>
+        </tr>
+        <tr>
+          <td><span class="tag green">呈现</span> <code>render</code> + <code>ui</code></td>
+          <td>Java2D 平面渲染、相机、视口操作与桌面界面</td>
+          <td><code>SceneRenderer</code>, <code>FlatSceneRenderer</code>, <code>Camera</code>, <code>Canvas</code>, <code>Player</code>, <code>MainFrame</code></td>
+          <td><code>SceneRenderer</code> 抽象允许替换为 JavaFX / OpenGL / 3D 渲染器；<code>Player</code> 仅操作相机</td>
+        </tr>
+        <tr>
+          <td><span class="tag orange">模组</span> <code>core.mod</code></td>
+          <td>统一收集模组对扩展点的注册，是“校园定制包 / 玩家自制内容”的入口</td>
+          <td><code>CampusMod</code>, <code>ModContext</code>, <code>ModRegistry</code>, <code>MotionPreset</code>, <code>TimelineScript</code>, <code>DemoTimelineMod</code></td>
+          <td>实现 <code>CampusMod</code> 后调用 <code>mods.install(...)</code>；已内置“校园时间线示例”演示注册流程</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 3. 未来方向 -->
+  <section class="card">
+    <h2><span class="num">3</span>第二张讨论的未来方向 → 已预留的接口与模块</h2>
+    <p class="desc">当前只实现导航主链路，但讨论里提到的每个方向都已有明确的扩展落点，不需要推翻现有代码。</p>
+    <table>
+      <thead><tr><th>讨论中的方向</th><th>已预留的接口 / 模块</th><th>后续接入方式</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>每个学校要定制；热门学校提供模组</td>
+          <td><code>CampusPack</code>、<code>pack.json</code>、<code>CampusPackRegistry</code></td>
+          <td>每校一个数据包目录，可附带自己的 Provider 与 Mod；<code>ModRegistry</code> 按 <code>schoolId</code> 装载</td>
+        </tr>
+        <tr>
+          <td>像 MC / Roblox 一样自己搭建地图、设计地图与模组</td>
+          <td>数据驱动建模 + <code>CampusMod</code> / <code>ModContext</code> / <code>SceneHook</code></td>
+          <td>地图内容全部在 JSON 中（矩形 / 椭圆 / 弧形 / 多边形），Mod 可注入数据与场景图元</td>
+        </tr>
+        <tr>
+          <td>把物体运动像方块一样提前封装好</td>
+          <td><code>MotionPreset</code>（预封装运动组件）</td>
+          <td>实现 <code>nextPosition(current, dt, elapsed)</code> 并通过 <code>registerMotionPreset</code> 注册；可组合巡逻、往返、跟随等行为</td>
+        </tr>
+        <tr>
+          <td>地图不止模型：人物、事件写成模组，单机沉浸式体验剧本</td>
+          <td><code>TimelineScript</code>（事件 / 时长 / 目标 / 载荷）+ <code>SceneHook</code> + <code>DemoTimelineMod</code></td>
+          <td>剧本按时间轴驱动实体生成/移动/场景事件；<code>SceneHook</code> 在建模阶段追加人物或事件图元；后续增加播放器消费 <code>timelineScripts()</code></td>
+        </tr>
+        <tr>
+          <td>大学生实时展示校园生活（游戏实况感）</td>
+          <td><code>RealtimeProvider</code> / <code>PeopleProvider</code> / <code>RealtimeSnapshot</code></td>
+          <td>接入门禁、一卡通、活动、直播等数据源；快照已经贯穿导航提示、侧栏与场景着色</td>
+        </tr>
+        <tr>
+          <td>后续立体建模（3D）</td>
+          <td><code>Vec3</code>、<code>Building.heightMeters / floors</code>、<code>PolygonPrimitive.baseZ / height</code>、<code>ModelBuilder</code>、<code>SceneRenderer</code>、<code>Camera</code></td>
+          <td>新增 <code>ExtrudeModelBuilder</code> 读取已有高度字段挤出墙体；新增 3D 渲染器实现 <code>SceneRenderer</code>；模型与业务层无需改动</td>
+        </tr>
+        <tr>
+          <td>路径规划可升级（实时人流 / 拥堵）</td>
+          <td><code>PathRouter</code> 接口 + <code>RoadFunctions</code> 注入</td>
+          <td>替换 <code>DijkstraRouter</code> 为 A* 或带实时权重的路由实现</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="callout">接口边界：<code>core.*</code> 不依赖 Swing；<code>render</code> 只依赖 <code>SceneModel</code> 与 <code>Camera</code>；<code>ui</code> 只调用 <code>NavigationService</code> 与 <code>ModelingFunctions</code>。<code>FlatSceneRenderer</code> 已完全基于 <code>SceneModel</code> 绘制，未来替换渲染后端不会影响建模逻辑。</div>
+  </section>
+
+  <!-- 4. 平面建模成果 -->
+  <section class="card">
+    <h2><span class="num">4</span>UPC 唐岛湾校区平面建模成果</h2>
+    <p class="desc">对照第三张校园平面图重新建模，补齐了分区、建筑体量、道路网络、校门、地标与图例，并加入伪 3D 阴影与实时状态着色。</p>
+    <div class="stat-row">
+      <div class="stat"><b>65</b><span>建筑与场地（含别名）</span></div>
+      <div class="stat"><b>17</b><span>道路折线 / 45 节点 · 54 边（全连通）</span></div>
+      <div class="stat"><b>4</b><span>绿地 / 广场区域</span></div>
+      <div class="stat"><b>3</b><span>校门 + 1 处地标（创造太阳）</span></div>
+    </div>
+    <div class="two-col">
+      <div>
+        <h3 style="font-size:14px;color:#0f172a;margin:0 0 8px;">地图内容</h3>
+        <ul style="margin:0;padding-left:18px;font-size:13px;">
+          <li>按原图还原：西北门、北门、南门，西侧宿舍群 10–19 号公寓、1–9 号公寓、研究生 1–3 号公寓</li>
+          <li>教学与实验：基础实验楼、图书馆、行政楼、多媒体中心、综合实验楼、南教楼、文理楼、工科楼 A–E 座、逸夫楼、留培楼</li>
+          <li>地标与环廊：半环形西环 / 东环、西廊 / 东廊、南堂、新图书馆（椭圆）、小黄山、求索园、浮雕刻墙绘画墙、创造太阳广场</li>
+          <li>餐饮与活动：玉兰苑、荟萃苑、唐岛湾；游泳馆、体育馆、副馆、体育训练馆及各球场（区分西北 / 东北 / 南 / 东）</li>
+          <li>建筑描述保留原图便民信息：便利店、快递站、洗衣房、理发店、中国银行、校医院</li>
+          <li>颜色遵循原图图例：公寓白、活动场地黄、餐厅橙、植被绿、教学蓝，并新增体育场馆与服务设施分类</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="font-size:14px;color:#0f172a;margin:0 0 8px;">交互与实时特性</h3>
+        <ul style="margin:0;padding-left:18px;font-size:13px;">
+          <li>起终点下拉框可直接输入名称或别名，模糊匹配后自动生成路线（如“基础楼”“新图”“研1”）</li>
+          <li>路线高亮：光晕 + 主线沿道路网络中轴线绘制，自动聚焦起终点视野</li>
+          <li>起点 / 终点标记与建筑标签错位排布，避免重叠；同一建筑起终点有明确提示</li>
+          <li>按系统时间推算建筑开放 / 拥挤状态：关闭建筑置灰并给出提示，用餐高峰终点给出错峰建议</li>
+          <li>Player 操作：左键拖拽平移、滚轮以光标为中心缩放、双击复位；工具栏“聚焦路线 / 全图”</li>
+          <li>右侧信息面板：导航结果、起终点实时状态、路线详情、在校人数、建筑小贴士、已装载模组</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout green">修改与 Mod 空间：地图的增删改只需编辑 <code>packs/upc-tangguwan/pack.json</code>；建筑形状支持 <code>rect / ellipse / arc / polygon</code>；道路宽度与主次、配色、图例均来自数据包；新增学校或玩法以数据包与 <code>CampusMod</code> 的方式扩展。</div>
+  </section>
+
+  <!-- 5. 运行与验证 -->
+  <section class="card">
+    <h2><span class="num">5</span>运行方式与验证结果</h2>
+    <p class="desc">项目仍为纯 Java 模块，IntelliJ IDEA 直接运行 <code>campusguider.Main</code> 即可；也可使用命令行。</p>
+    <div class="two-col">
+      <div>
+        <h3 style="font-size:14px;color:#0f172a;margin:0 0 8px;">启动图形界面 / 自检</h3>
+        <pre># 编译
+find src -name "*.java" &gt; out/sources.txt
+javac -encoding UTF-8 -d out @out/sources.txt
+
+# 启动界面（默认加载 upc-tangguwan）
+java -cp out campusguider.Main
+
+# 无界面自检（验证数据、路网连通、导航、建模、模组）
+java -cp out campusguider.Main --check
+
+# 切换其他学校数据包
+java -cp out campusguider.Main --pack &lt;packId&gt;</pre>
+      </div>
+      <div>
+        <h3 style="font-size:14px;color:#0f172a;margin:0 0 8px;">自检输出摘要</h3>
+        <pre>数据包: upc-tangguwan / 中国石油大学（华东）· 唐岛湾校区
+建筑数: 65, 道路数: 17, 区域数: 4, 校门数: 3, 地标数: 1
+道路图: 节点 45, 边 54
+道路网络连通性: 连通
+- 10号公寓 -&gt; 新图书馆: OK | 约 887 米，步行约 11 分钟，经过 4 段道路
+- 工科楼A座 -&gt; 玉兰苑: OK | 约 682 米，步行约 9 分钟，经过 4 段道路
+- 基础楼 -&gt; 唐岛湾: OK | 约 675 米，步行约 9 分钟，经过 2 段道路
+- 研1 -&gt; 校医院: OK | 约 1416 米，步行约 18 分钟，经过 5 段道路
+- 图书馆 -&gt; 图书馆: OK | 起点与终点相同，无需导航
+- 不存在的地方 -&gt; 图书馆: FAIL | 未找到起点建筑
+模组: 1 个, 运动预设 1 个, 时间线剧本 1 个
+ALL CHECKS PASSED</pre>
+      </div>
+    </div>
+  </section>
+
+  <footer>CampusGuider · 数据驱动 · 能力模块化 · 面向模组与立体建模的可扩展校园导览框架</footer>
+</div>
+</body>
+</html>
